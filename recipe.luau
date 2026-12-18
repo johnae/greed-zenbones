@@ -228,6 +228,9 @@ function M.theme(base: Base, dark: boolean, overrides: Overrides?, options: Opti
 		["ui.float.border"] = { bg = hex(c.float), fg = hex(c.border) },
 		["ui.indent.guide"] = { fg = hex(c.nontext) },
 		["ui.ruler"] = { fg = hex(c.nontext) },
+		-- The palette's orange and yellow are both wood, which would give two
+		-- chat authors the same color.
+		["message.author.5"] = { fg = hex(c.rose) },
 	}
 	return { palette = palette, styles = styles }
 end

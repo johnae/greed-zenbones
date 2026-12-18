@@ -57,3 +57,15 @@ test("comments go in a family of their own in the window, and stay italic in a t
 	assert(comment and (comment.gui == nil or comment.gui.font == nil), "and back to the code's")
 	theme.use("default")
 end)
+
+test("chat authors get five colors apart", function()
+	for _, name in { "zenbones", "zenbones-light", "nordbones" } do
+		theme.use(name)
+		local seen: { [string]: boolean } = {}
+		for i = 1, 5 do
+			local fg = tostring(greed.theme.get(`message.author.{i}`).fg)
+			assert(not seen[fg], `{name}: author {i} has the color of another`)
+			seen[fg] = true
+		end
+	end
+end)
