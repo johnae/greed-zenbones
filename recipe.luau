@@ -101,7 +101,10 @@ function M.groups(base: Base, dark: boolean, overrides: Overrides?): ({ [string]
 		gutter = away(dark, bg, if dark then 35 else 33),
 		float = away(dark, bg, if dark then 10 else 8),
 		menu = away(dark, bg, if dark then 22 else 20),
-		status = away(dark, bg, 12),
+		-- The status line on the other side of the background from panels and
+		-- floats in a dark theme, and further out in a light one, so it stands
+		-- apart from them.
+		status = if dark then da(bg, 35) else da(bg, 16),
 		border = away(dark, bg, if dark then 46 else 50),
 		nontext = away(dark, bg, if dark then 30 else 25),
 		selection = if dark then step(de(fg, 18), nil, bg.l + 18) else step(fg, nil, bg.l - 8),
@@ -166,6 +169,7 @@ function M.theme(base: Base, dark: boolean, overrides: Overrides?, options: Opti
 		bg = hex(c.bg),
 		bg_alt = hex(c.float),
 		bg_high = hex(c.menu),
+		sunk = hex(c.status),
 		selection = hex(c.selection),
 		fg = hex(c.fg),
 		comment = hex(c.comment),

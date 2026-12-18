@@ -69,3 +69,18 @@ test("chat authors get five colors apart", function()
 		end
 	end
 end)
+
+test("the status line stands apart from the panels", function()
+	local effects = require("@core").effects
+	local function lightness(color: any): number
+		return effects.lightness(effects.rgb(tostring(color)))
+	end
+	for _, name in { "zenbones", "zenbones-light", "nordbones", "rosebones-light" } do
+		theme.use(name)
+		local status = lightness(greed.theme.get("ui.statusline").bg)
+		local panel = lightness(greed.theme.get("ui.panel").bg)
+		local text = lightness(greed.theme.get("ui.text").bg)
+		assert(math.abs(status - panel) > 0.04, `{name}: the status line is close to the panels`)
+		assert(math.abs(status - text) > 0.02, `{name}: the status line is close to the text`)
+	end
+end)
