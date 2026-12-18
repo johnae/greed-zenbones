@@ -84,3 +84,20 @@ test("the status line stands apart from the panels", function()
 		assert(math.abs(status - text) > 0.02, `{name}: the status line is close to the text`)
 	end
 end)
+
+test("the pane your keys go to stands apart, its frame from the other lines", function()
+	local effects = require("@core").effects
+	for _, name in zenbones.names() do
+		theme.use(name)
+		local frame = greed.theme.get("ui.pane.border.active")
+		local line = greed.theme.get("ui.pane.border")
+		local text = greed.theme.get("ui.text")
+		assert(frame and frame.fg and line and line.fg and text, `{name}: no frame`)
+		local a, b = effects.rgb(frame.fg), effects.rgb(line.fg)
+		local bg = effects.rgb(text.bg)
+		assert(a and b and bg, `{name}: colors that aren't #rrggbb`)
+		assert(effects.distance(a, b) > 40, `{name}: the frame looks like the other lines`)
+		assert(effects.distance(a, bg) > 40, `{name}: the frame fades into the background`)
+		assert(greed.theme.get("ui.cursor.inactive"), `{name}: no cursor where it waits`)
+	end
+end)
